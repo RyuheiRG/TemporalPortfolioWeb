@@ -5,7 +5,7 @@ Portafolio personal de **Ricardo Reyes Gomez (RyuheiRG)**. Presenta su perfil co
 ## Contenido
 
 - **Sobre mí:** presentación y enfoque profesional.
-- **Lenguajes y tecnologías:** JavaScript, TypeScript, Python, C++, React, Node.js, Astro, Docker, bases de datos y herramientas de desarrollo.
+- **Stack tecnológico:** tecnologías y herramientas organizadas por categoría en un carrusel adaptable.
 - **Proyectos:** enlaces a repositorios destacados, descripción y tecnologías utilizadas.
 - **Certificaciones y cursos:** formación en sistemas operativos, redes, IoT y fundamentos de AWS.
 - **Contacto:** enlaces a LinkedIn y GitHub.
@@ -18,6 +18,12 @@ Portafolio personal de **Ricardo Reyes Gomez (RyuheiRG)**. Presenta su perfil co
 - TypeScript y [Sharp](https://sharp.pixelplumbing.com/) para soporte de tipos y optimización de imágenes.
 
 El sitio prioriza el contenido estático y limita la hidratación de React a la barra de navegación.
+
+## Stack tecnológico interactivo
+
+La sección **Stack Tecnológico** presenta las herramientas agrupadas en cinco categorías. En desktop, cada grupo tiene un carrusel horizontal de tarjetas que se puede recorrer con los botones, las flechas del teclado o gestos táctiles. En móvil, las tarjetas se muestran en una cuadrícula de dos columnas y los filtros de categoría se pueden desplazar horizontalmente; el aviso de desplazamiento permanece visible.
+
+El carrusel se genera como HTML estático con Astro y usa JavaScript nativo solo para los controles, el contador y el indicador de progreso; no agrega otra isla React ni dependencias. Los filtros y controles tienen etiquetas accesibles, admiten navegación por teclado y respetan la preferencia del sistema para reducir el movimiento.
 
 ## Requisitos
 

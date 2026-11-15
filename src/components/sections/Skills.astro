@@ -1,31 +1,31 @@
 ---
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { Image } from "astro:assets";
-import jsIcon from "@/assets/JavaScript.png";
-import tsIcon from "@/assets/TypeScript.png";
-import pyIcon from "@/assets/Python.png";
-import cppIcon from "@/assets/CPlusPlus.png";
-import vscodeIcon from "@/assets/VSCode.png";
-import vercelIcon from "@/assets/Vercel.png";
-import gitIcon from "@/assets/Git.png";
+import jsIcon from "@/assets/tech/JavaScript.png";
+import tsIcon from "@/assets/tech/TypeScript.png";
+import pyIcon from "@/assets/tech/Python.png";
+import cppIcon from "@/assets/tech/CPlusPlus.png";
+import vscodeIcon from "@/assets/tech/VSCode.png";
+import vercelIcon from "@/assets/tech/Vercel.png";
+import gitIcon from "@/assets/tech/Git.png";
 import githubIcon from "@/assets/GitHub.png";
-import figmaIcon from "@/assets/Figma.png";
-import tailwindIcon from "@/assets/TailwindCSS.png";
-import astroIcon from "@/assets/Astro.png";
-import reactIcon from "@/assets/React.png";
-import nodejsIcon from "@/assets/Node.js.png";
-import dockerIcon from "@/assets/Docker.png";
-import postmanIcon from "@/assets/Postman.png";
-import linuxIcon from "@/assets/Linux.png";
-import ubuntuIcon from "@/assets/Ubuntu.png";
-import expressIcon from "@/assets/Express.png";
-import htmlIcon from "@/assets/HTML5.png";
-import cssIcon from "@/assets/CSS3.png";
-import jestIcon from "@/assets/Jest.png";
-import mysqlIcon from "@/assets/MySQL.png";
-import redisIcon from "@/assets/Redis.png";
-import nginxIcon from "@/assets/NGINX.png";
-import viteIcon from "@/assets/Vite.js.png";
+import figmaIcon from "@/assets/tech/Figma.png";
+import tailwindIcon from "@/assets/tech/TailwindCSS.png";
+import astroIcon from "@/assets/tech/Astro.png";
+import reactIcon from "@/assets/tech/React.png";
+import nodejsIcon from "@/assets/tech/Node.js.png";
+import dockerIcon from "@/assets/tech/Docker.png";
+import postmanIcon from "@/assets/tech/Postman.png";
+import linuxIcon from "@/assets/tech/Linux.png";
+import ubuntuIcon from "@/assets/tech/Ubuntu.png";
+import expressIcon from "@/assets/tech/Express.png";
+import htmlIcon from "@/assets/tech/HTML5.png";
+import cssIcon from "@/assets/tech/CSS3.png";
+import jestIcon from "@/assets/tech/Jest.png";
+import mysqlIcon from "@/assets/tech/MySQL.png";
+import redisIcon from "@/assets/tech/Redis.png";
+import nginxIcon from "@/assets/tech/NGINX.png";
+import viteIcon from "@/assets/tech/Vite.js.png";
 
 const skillGroups = [
   {
@@ -85,29 +85,109 @@ const skillGroups = [
   <div class="section-frame mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <p class="eyebrow mb-3">Tools & systems / 02</p>
     <SectionTitle id="titulo-techStack" title="Stack Tecnológico" />
-    <div class="mt-4 grid grid-cols-1 gap-8 md:grid-cols-2">
+
+    <div class="skills-carousel mt-8" data-skills-carousel>
+      <div class="skills-toolbar">
+        <div class="skills-categories" role="group" aria-label="Filtrar tecnologías por categoría">
+          {
+            skillGroups.map((group, index) => (
+              <button
+                type="button"
+                class:list={["skill-category", { "is-active": index === 0 }]}
+                aria-pressed={index === 0 ? "true" : "false"}
+                data-skill-category={index}
+              >
+                <span class="skill-category__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {group.name}
+              </button>
+            ))
+          }
+        </div>
+        <span class="skills-hint" aria-hidden="true">Desliza para explorar</span>
+      </div>
+
       {
-        skillGroups.map((group, index) => (
-          <div class="rise-in" style={`animation-delay: ${index * 70}ms`}>
-            <h3 class="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-fg-secondary">
-              <span class="h-px w-5 bg-accent" aria-hidden="true"></span>{group.name}
-            </h3>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {group.skills.map((skill) => (
-                <div class="skill-tile group flex items-center gap-3 px-3 py-3">
+        skillGroups.map((group, groupIndex) => (
+          <div
+            class="skills-panel"
+            data-skill-panel={groupIndex}
+            hidden={groupIndex !== 0}
+          >
+            <div class="skills-panel__heading">
+              <div>
+                <span class="skills-panel__eyebrow">
+                  Categoría / {String(groupIndex + 1).padStart(2, "0")}
+                </span>
+                <h3>{group.name}</h3>
+              </div>
+              <span class="skills-panel__total">
+                {String(group.skills.length).padStart(2, "0")} tecnologías
+              </span>
+            </div>
+
+            <div
+              class="skill-track"
+              data-skill-track
+              tabindex="0"
+              role="region"
+              aria-label={`Tecnologías de ${group.name}`}
+            >
+              {group.skills.map((skill, skillIndex) => (
+                <article
+                  class="skill-card"
+                  role="group"
+                  aria-label={`${skillIndex + 1} de ${group.skills.length}: ${skill.name}`}
+                >
+                  <span class="skill-card__number" aria-hidden="true">
+                    {String(skillIndex + 1).padStart(2, "0")}
+                  </span>
                   <Image
                     src={skill.icon}
-                    alt={`Logo de ${skill.name}`}
-                    width={32}
-                    height={32}
-                    class="h-8 w-8 shrink-0 object-contain transition-transform duration-200 group-hover:scale-110"
+                    alt=""
+                    width={44}
+                    height={44}
+                    class="skill-card__icon"
                     loading="lazy"
                     decoding="async"
                     format="avif"
                   />
-                  <p class="font-mono text-xs text-fg-secondary group-hover:text-primary">{skill.name}</p>
-                </div>
+                  <h4>{skill.name}</h4>
+                  <span class="skill-card__spark" aria-hidden="true" />
+                </article>
               ))}
+            </div>
+
+            <div class="skills-controls">
+              <div class="skills-progress" aria-hidden="true">
+                <span data-skill-progress />
+              </div>
+              <div class="skills-controls__actions">
+                <span class="skills-counter" aria-live="polite" data-skill-counter>
+                  01 / {String(group.skills.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  class="skills-arrow"
+                  aria-label="Tecnología anterior"
+                  data-skill-previous
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M15 18 9 12l6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="skills-arrow"
+                  aria-label="Tecnología siguiente"
+                  data-skill-next
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         ))
@@ -115,3 +195,314 @@ const skillGroups = [
     </div>
   </div>
 </section>
+
+<script>
+  import "@/scripts/skills-carousel";
+</script>
+
+<style>
+  .skills-carousel {
+    --skills-gap: 0.875rem;
+  }
+
+  .skills-toolbar,
+  .skills-categories,
+  .skills-panel__heading,
+  .skills-controls,
+  .skills-controls__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .skills-toolbar {
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-categories {
+    max-width: 100%;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .skills-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skill-category {
+    display: inline-flex;
+    min-height: 3rem;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.55rem;
+    border-bottom: 2px solid transparent;
+    padding: 0 0.8rem;
+    color: var(--text-secondary);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.7rem;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .skill-category:hover,
+  .skill-category.is-active {
+    color: var(--text-primary);
+  }
+
+  .skill-category.is-active {
+    border-color: var(--accent);
+  }
+
+  .skill-category__index,
+  .skills-panel__eyebrow,
+  .skills-panel__total,
+  .skills-counter {
+    color: var(--accent);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .skills-hint {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+  }
+
+  .skills-panel {
+    padding-top: 1.5rem;
+  }
+
+  .skills-panel[hidden] {
+    display: none;
+  }
+
+  .skills-panel__heading {
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .skills-panel__heading h3 {
+    margin-top: 0.3rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .skills-panel__total {
+    color: var(--text-secondary);
+    letter-spacing: 0;
+  }
+
+  .skill-track {
+    display: flex;
+    gap: var(--skills-gap);
+    overflow-x: auto;
+    padding: 0.2rem 0.05rem 0.8rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .skill-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skill-card {
+    position: relative;
+    display: flex;
+    min-width: calc((100% - var(--skills-gap) * 3) / 4);
+    min-height: 9rem;
+    flex: 0 0 calc((100% - var(--skills-gap) * 3) / 4);
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgb(240 68 82 / 8%), transparent 65%),
+      linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 60%),
+      var(--bg-secondary);
+    padding: 1rem;
+    scroll-snap-align: start;
+    transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+  }
+
+  .skill-card:hover {
+    border-color: rgb(240 68 82 / 65%);
+    transform: translateY(-3px);
+  }
+
+  .skill-card__number {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    color: rgb(255 255 255 / 30%);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.62rem;
+  }
+
+  .skill-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+    transition: transform 200ms ease;
+  }
+
+  .skill-card:hover .skill-card__icon {
+    transform: scale(1.08);
+  }
+
+  .skill-card h4 {
+    overflow-wrap: anywhere;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.77rem;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  .skill-card__spark {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.1rem;
+    width: 0.35rem;
+    height: 0.35rem;
+    background: var(--accent);
+    opacity: 0;
+    transform: rotate(45deg) scale(0.6);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .skill-card:hover .skill-card__spark {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+
+  .skills-controls {
+    gap: 1.25rem;
+    margin-top: 0.45rem;
+  }
+
+  .skills-progress {
+    height: 1px;
+    flex: 1;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .skills-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .skills-controls__actions {
+    gap: 0.55rem;
+  }
+
+  .skills-counter {
+    min-width: 3.6rem;
+    margin-right: 0.35rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .skills-arrow {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    transition: border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  .skills-arrow:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .skills-arrow:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+  }
+
+  .skills-arrow svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .skills-carousel {
+      margin-top: 1.5rem;
+    }
+
+    .skills-toolbar {
+      display: block;
+      margin-inline: -1rem;
+    }
+
+    .skills-categories {
+      padding-inline: 1rem;
+    }
+
+    .skill-category {
+      min-height: 2.8rem;
+      padding-inline: 0.65rem;
+      font-size: 0.65rem;
+    }
+
+    .skills-hint {
+      display: block;
+      padding: 0.1rem 1rem 0.65rem;
+      text-align: right;
+    }
+
+    .skills-panel {
+      padding-top: 1.25rem;
+    }
+
+    .skill-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      overflow: visible;
+      padding: 0.2rem 0.05rem 0;
+      scroll-snap-type: none;
+    }
+
+    .skill-card {
+      min-width: 0;
+      min-height: 7.5rem;
+      flex: initial;
+      padding: 0.75rem;
+      scroll-snap-align: none;
+    }
+
+    .skill-card__icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .skills-controls {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>
