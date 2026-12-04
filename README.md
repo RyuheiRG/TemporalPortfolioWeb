@@ -69,6 +69,8 @@ src/
 
 El proyecto genera un sitio estático y está configurado para GitHub Pages en la ruta `/TemporalPortfolioWeb/`. La URL pública configurada es [https://RyuheiRG.github.io/TemporalPortfolioWeb/](https://RyuheiRG.github.io/TemporalPortfolioWeb/).
 
+En Vercel, Astro usa automáticamente la raíz `/` del dominio para que las rutas de estilos y assets funcionen en ese host.
+
 Para generar los archivos de producción:
 
 ```sh
