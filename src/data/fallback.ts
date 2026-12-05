@@ -4,7 +4,7 @@ export const fallbackSite: SiteSettings = {
   site_name: "Ryoko",
   tagline: "Full Stack + Security",
   description:
-    "Portafolio de Ricardo Reyes Gómez, desarrollador de software enfocado en Full Stack, arquitectura de aplicaciones y código limpio.",
+    "Sitio personal de Ricardo Reyes Gómez (Ryoko): proyectos full stack, seguridad y notas técnicas.",
   url: "https://temporal-portfolio-web.vercel.app",
   locale: "es-MX",
   author: {
@@ -38,9 +38,9 @@ export const fallbackSite: SiteSettings = {
     ],
   },
   seo_defaults: {
-    title: "Ricardo | Desarrollador Software",
+    title: "Ryoko — Ricardo Reyes Gómez | Full Stack + Security",
     description:
-      "Portafolio de Ricardo Reyes Gómez, desarrollador de software enfocado en Full Stack, arquitectura de aplicaciones y código limpio.",
+      "Proyectos full stack, seguridad y notas técnicas de Ricardo Reyes Gómez, estudiante de ITID en UPChiapas.",
     og_image: "/og.png",
     canonical_url: null,
     noindex: false,
@@ -50,13 +50,12 @@ export const fallbackSite: SiteSettings = {
 
 export const fallbackLanding: Landing = {
   hero: {
-    eyebrow: "IT Engineering Student / Fullstack / Security",
+    eyebrow: "Ricardo Reyes Gómez / Full Stack + Security",
     title: "Ricardo Reyes Gómez",
-    alias: "RyuheiRG",
-    statement:
-      "Construyo software con mentalidad Zero Trust: verifico cada capa, reduzco superficies de ataque y busco sistemas claros, escalables y mantenibles.",
-    primary_cta: { label: "Explorar proyectos", href: "#proyectos" },
-    secondary_cta: { label: "Hablemos", href: "#contacto" },
+    alias: "Ryoko",
+    statement: "Desarrollador full stack. Estudiante. Zero Trust.",
+    primary_cta: { label: "Ver proyectos", href: "/proyectos" },
+    secondary_cta: { label: "Leer el blog", href: "/blog" },
     portrait: null,
   },
   about: {
@@ -64,7 +63,7 @@ export const fallbackLanding: Landing = {
     body_md:
       "Soy Ricardo Reyes Gómez, estudiante de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas.",
     photo: null,
-    highlights: ["Fullstack", "Security first", "Clean code"],
+    highlights: ["Full stack", "Security first", "Clean code"],
     facts: [],
     timeline: [],
   },
@@ -153,8 +152,8 @@ export const fallbackLanding: Landing = {
     },
   ],
   contact: {
-    title: "Contacto",
-    body: "¿Tienes una idea, una pregunta o simplemente quieres conectar? Encuéntrame aquí.",
+    title: "Hablemos",
+    body: "¿Tienes una idea, una pregunta o una oportunidad? Escríbeme.",
     email: "hola@ryuheirg.dev",
     links: [
       {
