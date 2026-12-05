@@ -1,6 +1,8 @@
 ---
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { StackCategory } from "@/lib/cms";
 import jsIcon from "@/assets/tech/JavaScript.png";
 import tsIcon from "@/assets/tech/TypeScript.png";
 import pyIcon from "@/assets/tech/Python.png";
@@ -27,58 +29,41 @@ import redisIcon from "@/assets/tech/Redis.png";
 import nginxIcon from "@/assets/tech/NGINX.png";
 import viteIcon from "@/assets/tech/Vite.js.png";
 
-const skillGroups = [
-  {
-    name: "Lenguajes",
-    skills: [
-      { name: "JavaScript", icon: jsIcon },
-      { name: "TypeScript", icon: tsIcon },
-      { name: "Python", icon: pyIcon },
-      { name: "C++", icon: cppIcon },
-      { name: "HTML5", icon: htmlIcon },
-      { name: "CSS3", icon: cssIcon },
-    ],
-  },
-  {
-    name: "Frontend",
-    skills: [
-      { name: "React", icon: reactIcon },
-      { name: "Vite.js", icon: viteIcon },
-      { name: "Astro", icon: astroIcon },
-      { name: "Tailwind CSS", icon: tailwindIcon },
-    ],
-  },
-  {
-    name: "Backend y datos",
-    skills: [
-      { name: "Node.js", icon: nodejsIcon },
-      { name: "Express", icon: expressIcon },
-      { name: "MySQL", icon: mysqlIcon },
-      { name: "Redis", icon: redisIcon },
-    ],
-  },
-  {
-    name: "Seguridad y DevOps",
-    skills: [
-      { name: "Docker", icon: dockerIcon },
-      { name: "Nginx", icon: nginxIcon },
-      { name: "Git", icon: gitIcon },
-      { name: "GitHub", icon: githubIcon },
-      { name: "Linux", icon: linuxIcon },
-      { name: "Ubuntu", icon: ubuntuIcon },
-      { name: "Postman", icon: postmanIcon },
-    ],
-  },
-  {
-    name: "Herramientas",
-    skills: [
-      { name: "Jest", icon: jestIcon },
-      { name: "VS Code", icon: vscodeIcon },
-      { name: "Vercel", icon: vercelIcon },
-      { name: "Figma", icon: figmaIcon },
-    ],
-  },
-];
+interface Props {
+  stack: StackCategory[];
+}
+
+const { stack } = Astro.props;
+
+const icons: Record<string, ImageMetadata> = {
+  javascript: jsIcon,
+  typescript: tsIcon,
+  python: pyIcon,
+  cpp: cppIcon,
+  html5: htmlIcon,
+  css3: cssIcon,
+  react: reactIcon,
+  vite: viteIcon,
+  astro: astroIcon,
+  tailwind: tailwindIcon,
+  node: nodejsIcon,
+  express: expressIcon,
+  mysql: mysqlIcon,
+  redis: redisIcon,
+  docker: dockerIcon,
+  nginx: nginxIcon,
+  git: gitIcon,
+  github: githubIcon,
+  linux: linuxIcon,
+  ubuntu: ubuntuIcon,
+  postman: postmanIcon,
+  jest: jestIcon,
+  vscode: vscodeIcon,
+  vercel: vercelIcon,
+  figma: figmaIcon,
+};
+
+const iconFor = (slug: string | null) => (slug ? icons[slug] : undefined);
 ---
 
 <section id="techStack" class="scroll-mt-20">
@@ -90,7 +75,7 @@ const skillGroups = [
       <div class="skills-toolbar">
         <div class="skills-categories" role="group" aria-label="Filtrar tecnologías por categoría">
           {
-            skillGroups.map((group, index) => (
+            stack.map((group, index) => (
               <button
                 type="button"
                 class:list={["skill-category", { "is-active": index === 0 }]}
@@ -100,7 +85,7 @@ const skillGroups = [
                 <span class="skill-category__index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                {group.name}
+                {group.category}
               </button>
             ))
           }
@@ -109,7 +94,7 @@ const skillGroups = [
       </div>
 
       {
-        skillGroups.map((group, groupIndex) => (
+        stack.map((group, groupIndex) => (
           <div
             class="skills-panel"
             data-skill-panel={groupIndex}
@@ -120,10 +105,10 @@ const skillGroups = [
                 <span class="skills-panel__eyebrow">
                   Categoría / {String(groupIndex + 1).padStart(2, "0")}
                 </span>
-                <h3>{group.name}</h3>
+                <h3>{group.category}</h3>
               </div>
               <span class="skills-panel__total">
-                {String(group.skills.length).padStart(2, "0")} tecnologías
+                {String(group.items.length).padStart(2, "0")} tecnologías
               </span>
             </div>
 
@@ -132,27 +117,33 @@ const skillGroups = [
               data-skill-track
               tabindex="0"
               role="region"
-              aria-label={`Tecnologías de ${group.name}`}
+              aria-label={`Tecnologías de ${group.category}`}
             >
-              {group.skills.map((skill, skillIndex) => (
+              {group.items.map((skill, skillIndex) => (
                 <article
                   class="skill-card"
                   role="group"
-                  aria-label={`${skillIndex + 1} de ${group.skills.length}: ${skill.name}`}
+                  aria-label={`${skillIndex + 1} de ${group.items.length}: ${skill.name}`}
                 >
                   <span class="skill-card__number" aria-hidden="true">
                     {String(skillIndex + 1).padStart(2, "0")}
                   </span>
-                  <Image
-                    src={skill.icon}
-                    alt=""
-                    width={44}
-                    height={44}
-                    class="skill-card__icon"
-                    loading="lazy"
-                    decoding="async"
-                    format="avif"
-                  />
+                  {iconFor(skill.icon) ? (
+                    <Image
+                      src={iconFor(skill.icon)!}
+                      alt=""
+                      width={44}
+                      height={44}
+                      class="skill-card__icon"
+                      loading="lazy"
+                      decoding="async"
+                      format="avif"
+                    />
+                  ) : (
+                    <span class="skill-card__fallback" aria-hidden="true">
+                      {skill.name.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
                   <h4>{skill.name}</h4>
                   <span class="skill-card__spark" aria-hidden="true" />
                 </article>
@@ -165,7 +156,7 @@ const skillGroups = [
               </div>
               <div class="skills-controls__actions">
                 <span class="skills-counter" aria-live="polite" data-skill-counter>
-                  01 / {String(group.skills.length).padStart(2, "0")}
+                  01 / {String(group.items.length).padStart(2, "0")}
                 </span>
                 <button
                   type="button"
@@ -351,6 +342,23 @@ const skillGroups = [
     transition: transform 200ms ease;
   }
 
+  .skill-card__fallback {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    transition: transform 200ms ease;
+  }
+
+  .skill-card:hover .skill-card__fallback {
+    transform: scale(1.08);
+  }
+
   .skill-card:hover .skill-card__icon {
     transform: scale(1.08);
   }
@@ -491,6 +499,11 @@ const skillGroups = [
     }
 
     .skill-card__icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .skill-card__fallback {
       width: 2.25rem;
       height: 2.25rem;
     }

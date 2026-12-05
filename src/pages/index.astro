@@ -7,16 +7,23 @@ import Projects from '@/components/sections/Projects.astro'
 import Certifications from '@/components/sections/Certifications.astro'
 import Contact from '@/components/sections/Contact.astro'
 import Footer from '@/components/sections/Footer.astro'
+import { getLanding, getProjects, getSiteSettings } from '@/lib/cms'
+
+const [site, landing, projects] = await Promise.all([
+  getSiteSettings(),
+  getLanding(),
+  getProjects({ featured: true }),
+])
 ---
 
-<BaseLayout>
+<BaseLayout site={site}>
   <Navbar client:load />
   <main>
-    <Hero />
-    <Skills />
-    <Projects />
-    <Certifications />
-    <Contact />
+    <Hero hero={landing.hero} highlights={landing.about.highlights} site={site} />
+    <Skills stack={landing.stack} />
+    <Projects projects={projects} />
+    <Certifications certifications={landing.certifications} />
+    <Contact contact={landing.contact} />
   </main>
-  <Footer />
+  <Footer site={site} />
 </BaseLayout>

@@ -1,38 +1,18 @@
 ---
 import SectionTitle from '@/components/ui/SectionTitle.astro'
+import type { Certification } from '@/lib/cms'
 
-const certifications = [
-  {
-    title: 'Operating Systems Support',
-    issuer: 'Cisco',
-    date: '2026-03-23',
-    displayDate: '23/3/2026',
-  },
-  {
-    title: 'Operating Systems Basics',
-    issuer: 'Cisco',
-    date: '2026-02-13',
-    displayDate: '13/2/2026',
-  },
-  {
-    title: 'AWS Academy Graduate - Cloud Foundations',
-    issuer: 'Amazon Web Services Training and Certification',
-    date: '2025-11-21',
-    displayDate: '21/11/2025',
-  },
-  {
-    title: 'Introduction to IoT',
-    issuer: 'Cisco',
-    date: '2025-11-19',
-    displayDate: '19/11/2025',
-  },
-  {
-    title: 'Networking Basics',
-    issuer: 'Cisco',
-    date: '2025-10-26',
-    displayDate: '26/10/2025',
-  },
-]
+interface Props {
+  certifications: Certification[]
+}
+
+const { certifications } = Astro.props
+
+function formatDate(value: string): string {
+  const [year, month, day] = value.split('-')
+  if (!year || !month || !day) return value
+  return `${Number(day)}/${Number(month)}/${year}`
+}
 ---
 
 <section id="certificaciones" class="scroll-mt-20">
@@ -44,14 +24,14 @@ const certifications = [
         certifications.map((cert, index) => (
           <article class="panel-card flex items-start justify-between gap-4 p-5">
             <div class="flex min-w-0 gap-4">
-              <span class="font-mono text-xs text-accent">0{index + 1}</span>
+              <span class="font-mono text-xs text-accent">{String(index + 1).padStart(2, '0')}</span>
               <div class="min-w-0">
                 <h3 class="break-words text-sm font-semibold">{cert.title}</h3>
                 <p class="mt-1 text-sm text-fg-secondary">{cert.issuer}</p>
               </div>
             </div>
             <time class="shrink-0 font-mono text-xs text-fg-secondary" datetime={cert.date}>
-              {cert.displayDate}
+              {formatDate(cert.date)}
             </time>
           </article>
         ))

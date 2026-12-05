@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
-import { siteConfig } from '@/config/site'
+import { siteRoot } from '@/lib/site-url'
 
-const baseUrl = `${siteConfig.url}${siteConfig.baseUrl}`
+const baseUrl = siteRoot()
 
 export const GET: APIRoute = () => {
   return new Response(

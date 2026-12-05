@@ -71,7 +71,9 @@ export default function Navbar() {
             alt="Logo de RyuheiRG"
             className="h-9 w-9 object-contain transition-transform duration-200 group-hover:rotate-[-6deg]"
           />
-          <span className="font-mono text-sm font-semibold tracking-wide">Ryuhei<span className="text-accent">RG</span></span>
+          <span className="font-mono text-sm font-semibold tracking-wide">
+            Ryuhei<span className="text-accent">RG</span>
+          </span>
         </a>
 
         <button

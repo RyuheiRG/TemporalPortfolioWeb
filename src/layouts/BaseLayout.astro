@@ -1,48 +1,64 @@
 ---
-import { siteConfig } from '@/config/site'
 import '@/styles/global.css'
+import logo from '@/assets/ryuhei-logo.png'
+import { getSiteSettings, type SiteSettings } from '@/lib/cms'
 
 export interface Props {
   title?: string
   description?: string
   image?: string
   canonical?: string
+  site?: SiteSettings
 }
 
 const {
-  title = siteConfig.title,
-  description = siteConfig.description,
-  image = siteConfig.ogImage,
+  title,
+  description,
+  image,
   canonical,
+  site: siteProp,
 } = Astro.props
 
-const canonicalURL = canonical
-  ? new URL(canonical, `${siteConfig.url}${siteConfig.baseUrl}`)
-  : new URL(Astro.url.pathname, `${siteConfig.url}${siteConfig.baseUrl}`)
-const ogImageURL = new URL(image, `${siteConfig.url}${siteConfig.baseUrl}`)
+const site = siteProp ?? (await getSiteSettings())
+
+const base = Astro.site ?? new URL(site.url)
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, base)
+const resolvedTitle = title ?? site.seo_defaults.title ?? site.site_name
+const resolvedDescription = description ?? site.description
+
+const ogCandidate = image ?? site.seo_defaults.og_image
+const ogImageURL = /^https?:\/\//.test(ogCandidate)
+  ? new URL(ogCandidate)
+  : new URL(logo.src, base)
+
+const metricsUrl = import.meta.env.METRICS_API_URL ?? ''
+const metricsKey = import.meta.env.METRICS_SITE_KEY ?? ''
+const metricsDebug = ['1', 'true', 'yes', 'on'].includes(
+  (import.meta.env.METRICS_DEBUG ?? '').toLowerCase(),
+)
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={site.locale || 'es'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content={siteConfig.themeColor} />
+    <meta name="description" content={resolvedDescription} />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:site_name" content={site.site_name} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImageURL} />
 
     <!-- Favicon -->
@@ -56,9 +72,20 @@ const ogImageURL = new URL(image, `${siteConfig.url}${siteConfig.baseUrl}`)
       rel="stylesheet"
     />
 
-    <title>{title}</title>
+    <title>{resolvedTitle}</title>
   </head>
   <body>
     <slot />
+
+    <script is:inline define:vars={{ metricsUrl, metricsKey, metricsDebug }}>
+      window.__RYOKO_METRICS__ = {
+        url: metricsUrl,
+        key: metricsKey,
+        debug: metricsDebug,
+      };
+    </script>
+    <script>
+      import '@/scripts/analytics';
+    </script>
   </body>
 </html>

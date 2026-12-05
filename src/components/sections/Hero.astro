@@ -1,7 +1,32 @@
 ---
 import Button from '@/components/ui/Button.astro'
-import { Image } from 'astro:assets'
 import YO from '@/assets/YO.jpeg'
+import type { HeroSection, SiteSettings } from '@/lib/cms'
+
+interface Props {
+  hero: HeroSection
+  highlights: string[]
+  site: SiteSettings
+}
+
+const { hero, highlights, site } = Astro.props
+
+const parts = hero.title.trim().split(/\s+/)
+const accentWord = parts.length > 1 ? parts[parts.length - 1] : ''
+const lead = parts.length > 1 ? parts.slice(0, -1).join(' ') : hero.title
+
+function resolveHref(href: string): string {
+  if (href === '/proyectos') return '#proyectos'
+  if (href === '/sobre-mi') return '#inicio'
+  if (href === '/blog') return import.meta.env.PUBLIC_BLOG_URL || 'https://blog.ryuheirg.dev'
+  return href
+}
+
+const primaryHref = resolveHref(hero.primary_cta.href)
+const secondaryHref = resolveHref(hero.secondary_cta.href)
+const secondaryExternal = /^https?:/.test(secondaryHref)
+const portraitSrc = hero.portrait?.url ?? YO.src
+const portraitAlt = hero.portrait?.alt ?? 'Fotografía de Ricardo Reyes Gomez'
 ---
 
 <section id="inicio" class="scroll-mt-20">
@@ -9,25 +34,33 @@ import YO from '@/assets/YO.jpeg'
     <div class="min-w-0 rise-in">
       <p class="eyebrow mb-5 flex items-center gap-3">
         <span class="inline-block h-2 w-2 bg-accent shadow-[0_0_14px_var(--accent)]" aria-hidden="true"></span>
-        IT Engineering Student / Fullstack / Security
+        {hero.eyebrow}
       </p>
       <h1 class="mb-6 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.065em] sm:text-6xl lg:text-7xl xl:text-8xl">
-        Ricardo Reyes
-        <span class="block text-accent">Gomez<span class="text-primary">.</span></span>
+        {lead}
+        <span class="block text-accent">{accentWord || lead}<span class="text-primary">.</span></span>
       </h1>
       <p class="mb-6 max-w-2xl text-lg leading-relaxed text-fg-secondary sm:text-xl">
-        Construyo software con mentalidad <span class="font-semibold text-primary">Zero Trust</span>:
-        verifico cada capa, reduzco superficies de ataque y busco sistemas claros, escalables y mantenibles.
+        {hero.statement}
       </p>
       <div class="mb-9 flex flex-wrap gap-2">
-        <span class="border border-border px-3 py-1.5 font-mono text-xs text-fg-secondary">FULLSTACK</span>
-        <span class="border border-border px-3 py-1.5 font-mono text-xs text-fg-secondary">SECURITY FIRST</span>
-        <span class="border border-border px-3 py-1.5 font-mono text-xs text-fg-secondary">CLEAN CODE</span>
+        {highlights.map((item) => (
+          <span class="border border-border px-3 py-1.5 font-mono text-xs text-fg-secondary">
+            {item.toUpperCase()}
+          </span>
+        ))}
       </div>
       <div class="flex flex-wrap items-center gap-4">
-        <Button href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></Button>
-        <a href="#contacto" class="px-2 py-2 text-sm font-medium text-fg-secondary hover:text-primary">
-          Hablemos <span class="ml-1 text-accent" aria-hidden="true">→</span>
+        <Button href={primaryHref}>
+          {hero.primary_cta.label} <span aria-hidden="true">↗</span>
+        </Button>
+        <a
+          href={secondaryHref}
+          target={secondaryExternal ? '_blank' : undefined}
+          rel={secondaryExternal ? 'noopener noreferrer' : undefined}
+          class="px-2 py-2 text-sm font-medium text-fg-secondary hover:text-primary"
+        >
+          {hero.secondary_cta.label} <span class="ml-1 text-accent" aria-hidden="true">→</span>
         </a>
       </div>
       <p class="mt-12 font-mono text-xs text-fg-secondary">
@@ -41,19 +74,17 @@ import YO from '@/assets/YO.jpeg'
       <div class="absolute -bottom-4 -left-4 z-20 h-16 w-16 border-b-2 border-l-2 border-accent" aria-hidden="true"></div>
       <div class="relative aspect-[4/5] overflow-hidden border border-border bg-secondary">
         <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-transparent to-black/10" aria-hidden="true"></div>
-        <Image
-          src={YO}
-          alt="Fotografía de Ricardo Reyes Gomez"
+        <img
+          src={portraitSrc}
+          alt={portraitAlt}
           class="h-full w-full object-cover grayscale transition duration-700 hover:scale-[1.03] hover:grayscale-0"
           loading="eager"
           decoding="async"
-          format="avif"
-          quality={90}
         />
         <div class="absolute bottom-0 left-0 z-20 flex w-full items-end justify-between p-5">
           <div>
-            <p class="eyebrow mb-1">RyuheiRG</p>
-            <p class="font-mono text-xs text-white/75">Building with intent.</p>
+            <p class="eyebrow mb-1">{hero.alias}</p>
+            <p class="font-mono text-xs text-white/75">{site.footer.note}</p>
           </div>
           <span class="font-mono text-xs text-white/60">01 / 05</span>
         </div>
